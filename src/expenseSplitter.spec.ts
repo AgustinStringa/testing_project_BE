@@ -31,10 +31,9 @@ describe("splitExpenses", () => {
   it("caso con gastos negativos", () => {
     const users = ["Tomás", "Santino", "Aldo"];
     const expenses = [{ user: "Aldo", amount: -125 }];
-    const result = splitExpenses(users, expenses);
-
-    expect(result).toContainEqual({ from: "Tomás", to: "Aldo", amount: 0 });
-    expect(result).toContainEqual({ from: "Santino", to: "Aldo", amount: 0 });
+    expect(() => {
+      splitExpenses(users, expenses);
+    }).toThrow();
   });
 
   it("caso con gastos realizados por personas 'no registradas'", () => {
